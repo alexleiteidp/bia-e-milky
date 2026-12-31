@@ -38,7 +38,7 @@ const App = { tela: 'carregando', mundo: null, nivel: 0, voo: [], tm: [],
   salvar() { try { localStorage.setItem('bia-milky', JSON.stringify(this.p)); } catch { } },
   get estrelas() { return this.p.luz + this.p.mar + this.p.espaco + this.p.ceu; },
   depois(ms, f) { this.tm.push(setTimeout(f, ms)); }, limpa() { this.tm.forEach(clearTimeout); this.tm = []; },
-  mostrar(t) { this.tela = t; document.body.dataset.tela = t; for (const e of document.querySelectorAll('.tela')) e.hidden = !e.dataset.em.split(' ').includes(t); $('#cartao').hidden = true; $('#caderno').hidden = true; Part.l = []; $('#baloes').textContent = ''; },
+  mostrar(t) { this.tela = t; document.body.dataset.tela = t; for (const e of document.querySelectorAll('.tela')) e.hidden = !e.dataset.em.split(' ').includes(t); $('#cartao').hidden = true; $('#caderno').hidden = true; Part.l = []; this.voo = []; $('#baloes').textContent = ''; },
   titulo() { this.limpa(); Som.parar(); this.mundo = null; $('#via').hidden = true; this.mostrar('titulo'); Fundo.ir(this.p.ceu ? 'ceu' : 'titulo'); $('#comecar').textContent = this.estrelas ? 'Continuar' : 'Começar'; },
   comecar() { Som.iniciar(); Som.toque(); Som.musica('musica1'); if (this.estrelas) return this.mapa(); this.mostrar('prologo'); Fundo.ir('mapa'); Som.falar('intro', { cortar: true }); },
   mapa() {
