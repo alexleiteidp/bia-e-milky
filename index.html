@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1140">
+<title>Bia e Milky e as estrelas perdidas</title>
+<meta name="description" content="Um jogo de aventura para aprender ciências, inglês e matemática.">
+<meta property="og:title" content="Bia e Milky e as estrelas perdidas">
+<meta property="og:description" content="As estrelas sumiram do céu! Ajude a trazê-las de volta com ciências, inglês e matemática.">
+<meta property="og:image" content="https://alexleiteidp.github.io/bia-e-milky/assets/capa.jpg">
+<link rel="icon" href="assets/img/pata.webp" type="image/webp">
+<link rel="preload" href="assets/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-tela="carregando">
+<canvas id="fundo" aria-hidden="true"></canvas>
+<canvas id="jogo" aria-label="Área do jogo"></canvas>
+<main id="ui">
+  <section class="tela" id="carregando" data-em="carregando"><img src="assets/img/estrela.webp" alt=""><p>Procurando as estrelas...</p><div id="barra"><i></i></div></section>
+
+  <section class="tela" data-em="titulo" hidden>
+    <h1><span>Bia e Milky</span> e as estrelas perdidas</h1>
+    <div class="acoes"><button id="comecar" class="grande">Começar</button><button class="abreCad leve">Caderno</button></div>
+  </section>
+
+  <section class="tela" data-em="prologo" hidden>
+    <img class="heroi" src="assets/img/hero.webp" alt="Bia, de capa amarela e lanterna, ao lado do cachorrinho Milky">
+    <button id="partiu" class="grande">Vamos lá!</button>
+  </section>
+
+  <section class="tela" data-em="mapa" hidden>
+    <div class="topo"><div class="placar"><img src="assets/img/estrela.webp" alt="Estrelas"><b id="total">0</b><span>de 11</span></div><p id="faltam"></p><button id="irceu" class="grande" hidden>Acender o céu</button><button class="abreCad icone" aria-label="Abrir o caderno de descobertas"><img src="assets/img/caderno.webp" alt=""></button></div>
+    <button class="ilha" data-mundo="luz"><b>Floresta de Cristal</b><span class="est"></span></button>
+    <button class="ilha" data-mundo="mar"><b>Mar das Bolhas</b><span class="est"></span></button>
+    <button class="ilha" data-mundo="espaco"><b>Caminho dos Planetas</b><span class="est"></span></button>
+  </section>
+
+  <section class="tela" data-em="jogo" hidden>
+    <button id="voltar" class="icone" aria-label="Voltar ao mapa"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7" /></svg></button>
+    <div id="missao" class="painel"><small id="nome"></small><div class="linha"><span class="txt" aria-live="polite"></span><button id="repetir" aria-label="Ouvir em inglês"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" /></svg></button></div><div class="pontos"></div></div>
+    <button id="btnRadio" class="icone" aria-label="Pedir uma dica ao papai"><img src="assets/img/radio.webp" alt=""><span>Dica</span></button>
+    <div id="via" hidden><b>Milky Way</b><span>Via Láctea</span></div>
+  </section>
+
+  <section class="tela" data-em="fim" hidden>
+    <div class="painel cert"><img src="assets/img/festa.webp" alt="Bia e Milky comemorando"><div>
+      <h2>Certificado de Explorador das Estrelas</h2><label for="nomeCert">Este céu foi aceso por</label><input id="nomeCert" maxlength="28" autocomplete="off" spellcheck="false">
+      <p>Dominou espelhos e cores, navegou até onde o Sol não chega, fez curva com a gravidade e devolveu 11 estrelas ao céu.</p>
+      <div class="acoes"><button id="fimMapa" class="grande">Jogar de novo</button><button class="abreCad leve">Caderno</button><button id="fimTitulo" class="leve">Ver o céu</button></div></div></div>
+  </section>
+
+  <div id="baloes" aria-live="polite"></div>
+  <div id="cartao" class="painel" role="dialog" aria-label="Descoberta" hidden><img src="assets/img/festa.webp" alt=""><div><h2>Você descobriu!</h2><p id="fato"></p><div id="palavras"></div><button id="seguir" class="grande">Próxima fase</button></div></div>
+  <div id="caderno" class="painel" role="dialog" aria-label="Caderno de descobertas" hidden><button id="fecharCad" class="icone" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg></button><h2>Caderno de descobertas</h2><div class="cols"><div><h3>English words</h3><div id="cadPal"></div></div><div><h3>Ciências</h3><ul id="cadFatos"></ul></div></div></div>
+  <div id="legenda" role="status" hidden><img src="assets/img/radio.webp" alt="Rádio do papai"><p></p></div>
+  <button id="btnSom" class="icone" aria-label="Desligar a música" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 17.500V6l10-2v11.500" /><circle cx="6.500" cy="17.500" r="2.500" /><circle cx="16.500" cy="15.500" r="2.500" /><path class="corte" d="M4 4l16 16" /></svg></button>
+</main>
+<div id="gire"><img src="assets/img/astro.webp" alt=""><p>Vire o celular de lado para jogar</p></div>
+<script src="js/regras.js"></script><script src="js/motor.js"></script><script src="js/mundos.js"></script><script src="js/app.js"></script>
+</body>
+</html>
